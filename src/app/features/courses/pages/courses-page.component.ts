@@ -1,8 +1,26 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { TPipe } from '../../../shared/pipes/t.pipe';
+import { ThemeService } from '../../../core/services/theme.service';
 import { TranslationService } from '../../../core/services/translation.service';
+import { SectionHeadingComponent } from '../../../shared/components/section-heading/section-heading.component';
+import { RevealOnScrollDirective } from '../../../shared/directives/reveal-on-scroll.directive';
+import { TiltCardDirective } from '../../../shared/directives/tilt-card.directive';
+import { supportsWebGL } from '../../../shared/three/webgl-support';
+import { mountStage } from '../../../shared/three/mount-stage';
+import type { AuditoriumContent, AuditoriumScene } from './auditorium-scene';
 
 interface CourseItem {
   title: string;
@@ -32,15 +50,64 @@ interface RoiCard {
 @Component({
   selector: 'app-courses-page',
   standalone: true,
-  imports: [TPipe, DecimalPipe],
+  imports: [TPipe, DecimalPipe, SectionHeadingComponent, RevealOnScrollDirective, TiltCardDirective],
   templateUrl: './courses-page.component.html',
   styleUrl: './courses-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CoursesPageComponent {
   private readonly translationService = inject(TranslationService);
+  private readonly themeService = inject(ThemeService);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly scene = signal<AuditoriumScene | null>(null);
+
   readonly dir = this.translationService.dir;
+  readonly webgl = supportsWebGL();
+
+  readonly stats = [
+    { value: '10', label: 'courses.stats.courses' },
+    { value: '120+', label: 'courses.stats.hours' },
+    { value: '1,000', label: 'courses.stats.seats' },
+    { value: '30', label: 'courses.stats.days' },
+  ];
+
+  readonly reasons = [
+    { key: 'courses.why.certificate', object: 'certificate' },
+    { key: 'courses.why.tracking', object: 'progress' },
+    { key: 'courses.why.noSetup', object: 'coupon' },
+    { key: 'courses.why.arabic', object: 'arabic' },
+  ];
+
+  private readonly sceneContent = computed<AuditoriumContent>(() => ({
+    total: '1,000',
+    totalLabel: this.translationService.t('courses.stats.seats'),
+    block: this.translationService.t('courses.coupons.extended.seats'),
+  }));
+
+  constructor() {
+    afterNextRender(() => {
+      const canvas = this.canvas()?.nativeElement;
+      if (canvas) {
+        void this.loadScene(canvas);
+      }
+    });
+    effect(() => this.scene()?.setTheme(this.themeService.isDark()));
+    effect(() => this.scene()?.setContent(this.sceneContent()));
+  }
+
+  private loadScene(canvas: HTMLCanvasElement): Promise<void> {
+    return mountStage(canvas, this.scene, this.destroyRef, async (reducedMotion) => {
+      const { AuditoriumScene } = await import('./auditorium-scene');
+      return () =>
+        new AuditoriumScene(canvas, {
+          content: this.sceneContent(),
+          dark: this.themeService.isDark(),
+          reducedMotion,
+        });
+    });
+  }
 
   goToContact(): void {
     this.router.navigate(['/'], { fragment: 'contact' }).then(() => {

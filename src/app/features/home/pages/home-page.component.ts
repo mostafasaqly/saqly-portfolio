@@ -22,7 +22,7 @@ import { RevealOnScrollDirective } from '../../../shared/directives/reveal-on-sc
     RevealOnScrollDirective,
   ],
   template: `
-    <div appRevealOnScroll><app-hero-section /></div>
+    <app-hero-section />
     <div appRevealOnScroll><app-about-section /></div>
     <div appRevealOnScroll><app-tech-stack-section /></div>
     <div appRevealOnScroll><app-projects-section /></div>

@@ -9,30 +9,28 @@
 
     <div class="services__grid">
       @for (service of services(); track service.id) {
-        <article class="service-card">
-          <div class="service-card__icon" aria-hidden="true">
-            {{ service.iconText }}
-          </div>
+        <article class="service-card tilt-card" appTiltCard [tiltStrength]="4">
+          <img
+            class="service-card__visual"
+            [src]="'assets/images/objects/' + service.id + '.webp'"
+            alt=""
+            width="640"
+            height="480"
+            loading="lazy"
+          />
 
-          <div class="service-card__content">
-            <h3 class="service-card__title">{{ service.title | t }}</h3>
-            <p class="service-card__description">{{ service.description | t }}</p>
+          <h3 class="service-card__title">{{ service.title | t }}</h3>
+          <p class="service-card__description">{{ service.description | t }}</p>
 
-            <ul class="service-card__bullets">
-              @for (item of service.bullets; track item) {
-                <li class="service-card__bullet">
-                  <span class="service-card__bullet-icon">✓</span>
-                  <span>{{ item | t }}</span>
-                </li>
-              }
-            </ul>
-          </div>
+          <ul class="check-list">
+            @for (item of service.bullets; track item) {
+              <li>{{ item | t }}</li>
+            }
+          </ul>
 
-          <div class="service-card__actions">
-            <a class="service-btn" [href]="service.ctaHref">
-              {{ service.ctaLabel | t }}
-            </a>
-          </div>
+          <a class="button button--primary service-card__link" [href]="service.ctaHref">
+            {{ service.ctaLabel | t }}
+          </a>
         </article>
       }
     </div>

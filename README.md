@@ -1,6 +1,8 @@
 # Personal Portfolio Web App
 
-A modern, bilingual personal portfolio web app built with **Angular 21** for a **Senior Angular Engineer**.
+A modern, bilingual personal portfolio web app built with **Angular 21** for a **Software Engineer**.
+
+The hero and the tech keyboard are three.js scenes that load on demand. The objects on the cards are images rendered from `tools/render-objects`: a project, package or service with the id `my-id` shows `src/assets/images/objects/my-id.webp`.
 
 This project showcases:
 - a polished SaaS-style portfolio UI
@@ -405,7 +407,7 @@ Possible next enhancements:
 
 **Mostafa Saqly**
 
-Senior Angular Engineer focused on scalable front-end architecture, bilingual product experiences, and modern SaaS UI implementation.
+Software engineer working across web, mobile, desktop, UI/UX and DevOps.
 
 ---
 

@@ -65,18 +65,21 @@ select {
   color: var(--color-text);
 }
 
-.reveal-init {
+// Moves what is inside the section, not the section: links jump to the section,
+// so it has to stay where it is.
+.reveal-init .section > .container {
   opacity: 0;
-  transform: translateY(22px);
+  // Sections lie back a little and stand up as they come in.
+  transform: perspective(1400px) translateY(48px) rotateX(8deg);
+  transform-origin: 50% 0;
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
-  will-change: opacity, transform;
+    opacity 0.7s var(--ease),
+    transform 0.9s var(--ease);
 }
 
-.reveal-visible {
+.reveal-visible .section > .container {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -93,8 +96,7 @@ select {
     scroll-behavior: auto !important;
   }
 
-  .reveal-init,
-  .reveal-visible {
+  .reveal-init .section > .container {
     opacity: 1;
     transform: none;
   }

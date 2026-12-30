@@ -6,30 +6,39 @@
       description="about.description"
     />
 
-    <div class="about__grid">
-      <article class="about__summary-card">
-        <h3 class="about__card-title">{{ 'about.summary.title' | t }}</h3>
-        <p class="about__card-text">{{ 'about.summary.p1' | t }}</p>
-        <p class="about__card-text">{{ 'about.summary.p2' | t }}</p>
+    <div class="about__intro">
+      <div class="about__portrait-space">
+        <div class="about__portrait" appTiltCard [tiltStrength]="12">
+          <img
+            src="assets/images/profile/mostafa-saqly.jpg"
+            alt="Mostafa Saqly"
+            width="560"
+            height="560"
+            loading="lazy"
+          />
+        </div>
+      </div>
 
-        <ul class="about__achievement-list">
+      <div class="about__summary">
+        <h3 class="about__summary-title">{{ 'about.summary.title' | t }}</h3>
+        <p class="about__text">{{ 'about.summary.p1' | t }}</p>
+        <p class="about__text">{{ 'about.summary.p2' | t }}</p>
+
+        <ul class="check-list">
           @for (item of achievements(); track item) {
-            <li class="about__achievement-item">
-              <span class="about__achievement-icon">✓</span>
-              <span>{{ item | t }}</span>
-            </li>
+            <li>{{ item | t }}</li>
           }
         </ul>
-      </article>
-
-      <div class="about__values-grid">
-        @for (value of values(); track value.title) {
-          <article class="about-value-card">
-            <h3 class="about-value-card__title">{{ value.title | t }}</h3>
-            <p class="about-value-card__description">{{ value.description | t }}</p>
-          </article>
-        }
       </div>
+    </div>
+
+    <div class="about__values">
+      @for (value of values(); track value.title) {
+        <article class="about-value">
+          <h3 class="about-value__title">{{ value.title | t }}</h3>
+          <p class="about__text">{{ value.description | t }}</p>
+        </article>
+      }
     </div>
   </section>
 </app-section-container>

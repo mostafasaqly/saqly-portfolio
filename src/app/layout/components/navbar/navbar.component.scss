@@ -1,3 +1,8 @@
+// The host is a flex item as tall as the bar, which would leave no room to stick.
+:host {
+  display: contents;
+}
+
 .navbar {
   position: sticky;
   top: 0;
@@ -50,8 +55,7 @@
   font: inherit;
 }
 
-.navbar__nav--desktop,
-.navbar__actions--desktop {
+.navbar__nav--desktop {
   display: none;
 }
 
@@ -99,6 +103,11 @@
 .navbar__action:hover {
   transform: translateY(-1px);
   border-color: var(--color-primary);
+}
+
+// The same two buttons are in the menu panel on small screens.
+.navbar__actions--desktop {
+  display: none;
 }
 
 .navbar__mobile-panel {

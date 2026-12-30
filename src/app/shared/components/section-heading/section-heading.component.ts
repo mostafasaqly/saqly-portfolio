@@ -10,7 +10,7 @@ import { TPipe } from '../../pipes/t.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SectionHeadingComponent {
-  readonly eyebrow = input.required<string>();
+  readonly eyebrow = input<string>('');
   readonly title = input.required<string>();
   readonly description = input<string>('');
   readonly align = input<'start' | 'center'>('start');

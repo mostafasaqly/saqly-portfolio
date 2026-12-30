@@ -6,100 +6,105 @@
       description="projects.description"
     />
 
-    <div class="projects__grid">
-      @for (project of paginatedProjects(); track project.id) {
-        <article class="project-card" appTiltCard [tiltStrength]="3">
-          <div class="project-card__top">
-            <div class="project-card__meta">
-              <span class="project-card__badge">{{ project.category | t }}</span>
+    <ul
+      class="projects__ring"
+      [class.projects__ring--dragging]="drag() !== 0"
+      (pointerdown)="startDrag($event)"
+      (pointermove)="moveDrag($event)"
+      (pointerup)="endDrag($event)"
+      (pointercancel)="endDrag($event)"
+    >
+      @for (project of projects; track project.id; let index = $index) {
+        <li
+          class="projects__place"
+          [class.projects__place--current]="index === current()"
+          [style.transform]="places()[index].transform"
+          [style.opacity]="places()[index].opacity"
+          [style.z-index]="places()[index].order"
+          (click)="select(index)"
+        >
+          <!-- Only the card in front can be read, clicked or focused. -->
+          <article class="project-card" [attr.inert]="index === current() ? null : ''">
+            <div class="project-card__visual">
+              <img
+                [src]="'assets/images/objects/' + project.id + '.webp'"
+                alt=""
+                width="640"
+                height="480"
+                draggable="false"
+                loading="lazy"
+              />
+            </div>
 
-              <div class="project-card__signals">
+            <div class="project-card__body">
+              <p class="project-card__meta">
+                {{ project.category | t }}
                 @if (hasGithubLink(project)) {
-                  <span class="project-card__signal project-card__signal--github">
-                    {{ 'projects.githubAvailable' | t }}
-                  </span>
+                  <span>{{ 'projects.githubAvailable' | t }}</span>
                 }
-
                 @if (hasVideoLink(project)) {
-                  <span class="project-card__signal project-card__signal--video">
-                    {{ 'projects.videoAvailable' | t }}
-                  </span>
+                  <span>{{ 'projects.videoAvailable' | t }}</span>
+                }
+              </p>
+
+              <h3 class="project-card__title">{{ project.title | t }}</h3>
+              <p class="project-card__description">{{ project.description | t }}</p>
+
+              <ul class="check-list">
+                @for (item of project.highlights; track item) {
+                  <li>{{ item | t }}</li>
+                }
+              </ul>
+
+              <ul class="tag-list">
+                @for (item of project.stack; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+
+              <div class="project-card__actions">
+                @for (link of project.links; track link.url; let first = $first) {
+                  <a
+                    class="button"
+                    [class.button--primary]="first"
+                    [href]="link.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    draggable="false"
+                  >
+                    {{ link.label | t }}
+                  </a>
                 }
               </div>
             </div>
-
-            <h3 class="project-card__title">{{ project.title | t }}</h3>
-            <p class="project-card__description">{{ project.description | t }}</p>
-          </div>
-
-          <div class="project-card__stack">
-            @for (item of project.stack; track item) {
-              <span class="project-chip">{{ item }}</span>
-            }
-          </div>
-
-          <ul class="project-card__highlights">
-            @for (item of project.highlights; track item) {
-              <li class="project-card__highlight">
-                <span class="project-card__highlight-icon">✓</span>
-                <span>{{ item | t }}</span>
-              </li>
-            }
-          </ul>
-
-          <div class="project-card__actions">
-            @for (link of project.links; track link.url) {
-              <a
-                class="project-btn"
-                [class.project-btn--primary]="link.url.includes('github.com')"
-                [class.project-btn--secondary]="
-                  link.url.includes('youtu.be') || link.url.includes('youtube.com')
-                "
-                [href]="link.url"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {{ link.label | t }}
-              </a>
-            }
-          </div>
-        </article>
+          </article>
+        </li>
       }
-    </div>
+    </ul>
 
-    @if (totalPages() > 1) {
-      <div class="projects__pagination">
-        <button
-          class="projects__page-btn"
-          type="button"
-          (click)="goToPreviousPage()"
-          [disabled]="currentPage() === 1"
-        >
-          {{ 'projects.pagination.previous' | t }}
-        </button>
+    <div class="projects__pagination">
+      <button class="button" type="button" (click)="step(-1)">
+        {{ 'projects.pagination.previous' | t }}
+      </button>
 
-        <div class="projects__page-numbers">
-          @for (page of pages(); track page) {
-            <button
-              class="projects__page-number"
-              type="button"
-              [class.projects__page-number--active]="currentPage() === page"
-              (click)="goToPage(page)"
-            >
-              {{ page }}
-            </button>
-          }
-        </div>
-
-        <button
-          class="projects__page-btn"
-          type="button"
-          (click)="goToNextPage()"
-          [disabled]="currentPage() === totalPages()"
-        >
-          {{ 'projects.pagination.next' | t }}
-        </button>
+      <div class="projects__pages">
+        @for (project of projects; track project.id; let index = $index) {
+          <button
+            class="projects__page"
+            type="button"
+            [class.projects__page--active]="index === current()"
+            [attr.aria-label]="project.title | t"
+            [attr.aria-current]="index === current() ? 'true' : null"
+            (click)="select(index)"
+          >
+            {{ index + 1 }}
+          </button>
+        }
       </div>
-    }
+
+      <button class="button" type="button" (click)="step(1)">
+        {{ 'projects.pagination.next' | t }}
+      </button>
+    </div>
   </section>
 </app-section-container>

@@ -7,25 +7,33 @@
       align="center"
     />
 
-    <div class="tech-stack__stats">
-      @for (stat of quickStats(); track stat.label) {
-        <article class="tech-stat-card">
-          <h3 class="tech-stat-card__value">{{ stat.value }}</h3>
-          <p class="tech-stat-card__label">{{ stat.label | t }}</p>
-        </article>
-      }
-    </div>
+    @if (webgl) {
+      <!-- Every key is repeated as text below, so the picture itself is decorative. -->
+      <canvas #canvas class="tech-stack__keyboard" aria-hidden="true"></canvas>
+    }
 
     <div class="tech-stack__grid">
-      @for (category of techCategories(); track category.title) {
-        <article class="tech-category-card">
-          <h3 class="tech-category-card__title">{{ category.title | t }}</h3>
+      @for (category of techCategories; track category.title; let row = $index) {
+        <article
+          class="tech-category"
+          (pointerenter)="scene()?.holdRow(row)"
+          (pointerleave)="scene()?.holdRow(-1)"
+        >
+          <h3 class="tech-category__title">{{ category.title | t }}</h3>
+          <p class="tech-category__summary">{{ category.summary | t }}</p>
 
-          <div class="tech-category-card__chips">
+          <ul class="tech-category__items">
             @for (item of category.items; track item) {
-              <span class="tech-chip">{{ item }}</span>
+              <li
+                class="tech-item"
+                [class.tech-item--active]="hovered() === item"
+                (pointerenter)="scene()?.holdRow(-1); scene()?.hold(item)"
+                (pointerleave)="scene()?.hold(null); scene()?.holdRow(row)"
+              >
+                {{ item }}
+              </li>
             }
-          </div>
+          </ul>
         </article>
       }
     </div>

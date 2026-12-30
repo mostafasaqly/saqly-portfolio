@@ -8,44 +8,33 @@
 
     <div class="opensource__grid">
       @for (item of items; track item.id) {
-        <article class="os-card">
-          <div class="os-card__top">
-            <div class="os-card__meta">
-              <span
-                class="os-card__badge"
-                [class.os-card__badge--npm]="item.badge === 'npm'"
-                [class.os-card__badge--vscode]="item.badge === 'vscode'"
-              >
-                {{ item.badgeLabel }}
-              </span>
-            </div>
+        <article class="os-card tilt-card" appTiltCard>
+          <img
+            class="os-card__visual"
+            [src]="'assets/images/objects/' + item.id + '.webp'"
+            alt=""
+            width="640"
+            height="480"
+            loading="lazy"
+          />
 
-            <h3 class="os-card__name">{{ item.name }}</h3>
-            <p class="os-card__desc">{{ item.descKey | t }}</p>
-          </div>
+          <p class="os-card__source">{{ item.badgeLabel }}</p>
+          <h3 class="os-card__name">{{ item.name }}</h3>
+          <p class="os-card__desc">{{ item.descKey | t }}</p>
 
-          <div class="os-card__chips">
+          <ul class="tag-list">
             @for (chip of item.chips; track chip) {
-              <span class="os-chip">{{ chip }}</span>
+              <li>{{ chip }}</li>
             }
-          </div>
+          </ul>
 
-          <div class="os-card__actions">
-            <a
-              class="os-btn"
-              [class.os-btn--npm]="item.badge === 'npm'"
-              [class.os-btn--vscode]="item.badge === 'vscode'"
-              [href]="item.url"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              @if (item.badge === 'npm') {
-                {{ 'opensource.actions.viewOnNpm' | t }}
-              } @else {
-                {{ 'opensource.actions.viewOnMarketplace' | t }}
-              }
-            </a>
-          </div>
+          <a class="button os-card__link" [href]="item.url" target="_blank" rel="noopener noreferrer">
+            {{
+              (item.badge === 'npm'
+                ? 'opensource.actions.viewOnNpm'
+                : 'opensource.actions.viewOnMarketplace') | t
+            }}
+          </a>
         </article>
       }
     </div>

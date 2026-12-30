@@ -2,181 +2,114 @@
   display: block;
 }
 
-.about {
-  padding-block: clamp(0.75rem, 2vw, 1.5rem);
-}
-
-.about__grid {
+.about__intro {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(1rem, 2vw, 1.5rem);
+  gap: 40px;
+  align-items: center;
 }
 
-.about__summary-card,
-.about-value-card {
-  border: 1px solid var(--color-border);
-  background: var(--color-card);
-  border-radius: clamp(18px, 2vw, 24px);
-  box-shadow: var(--shadow-sm);
-  min-width: 0;
+.about__portrait-space {
+  perspective: 1100px;
+  padding-inline: 8px;
 }
 
-.about__summary-card {
-  padding: clamp(1rem, 2.5vw, 1.75rem);
-  height: 100%;
+// The photo and two plates behind it, apart like the layers in the hero.
+.about__portrait {
+  --rest-y: 24deg;
+  position: relative;
+  max-width: 400px;
+  margin-inline: auto;
+  transform: rotateX(calc(6deg + var(--tilt-x, 0deg))) rotateY(calc(var(--rest-y) + var(--tilt-y, 0deg)));
+  transform-style: preserve-3d;
+  transition: transform 300ms var(--ease);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+  }
+
+  &::before {
+    background: var(--color-edge);
+    transform: translateZ(-110px);
+    box-shadow: 0 40px 60px -20px rgb(0 0 0 / 35%);
+  }
+
+  &::after {
+    background: var(--color-primary-strong);
+    transform: translateZ(-55px);
+  }
 }
 
-.about__card-title {
-  margin: 0 0 0.875rem;
-  font-size: clamp(1.1rem, 1rem + 0.7vw, 1.35rem);
-  line-height: 1.3;
+:host-context(html[dir='rtl']) .about__portrait {
+  --rest-y: -24deg;
+}
+
+.about__summary-title,
+.about-value__title {
+  margin: 0 0 12px;
   color: var(--color-text);
-  font-weight: 800;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.about__card-text {
-  margin: 0 0 1rem;
+.about__summary-title {
+  font-size: 1.5rem;
+}
+
+.about-value__title {
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+}
+
+.about__text {
+  margin: 0 0 16px;
+  max-width: 62ch;
   color: var(--color-text-muted);
   line-height: 1.8;
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1rem);
 }
 
-.about__achievement-list {
-  list-style: none;
-  padding: 0;
-  margin: 1.25rem 0 0;
+.check-list {
+  margin-top: 24px;
+}
+
+.about__values {
   display: grid;
-  gap: 0.85rem;
+  gap: 24px;
+  margin-top: 64px;
 }
 
-.about__achievement-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  color: var(--color-text);
-  line-height: 1.7;
-  min-width: 0;
-}
+.about-value {
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
 
-.about__achievement-item span,
-.about__achievement-item p,
-.about__achievement-item div {
-  min-width: 0;
-}
-
-.about__achievement-icon {
-  width: clamp(1.6rem, 2vw, 1.8rem);
-  height: clamp(1.6rem, 2vw, 1.8rem);
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  flex-shrink: 0;
-  font-weight: 800;
-  font-size: 0.9rem;
-}
-
-.about__values-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-.about-value-card {
-  padding: clamp(1rem, 2vw, 1.35rem);
-}
-
-.about-value-card__title {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.1rem);
-  line-height: 1.35;
-  color: var(--color-text);
-  font-weight: 800;
-}
-
-.about-value-card__description {
-  margin: 0;
-  color: var(--color-text-muted);
-  line-height: 1.75;
-  font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
-}
-
-:host-context(html[dir='rtl']) {
-  .about__summary-card,
-  .about-value-card {
-    text-align: right;
-  }
-}
-
-@media (max-width: 479px) {
-  .about {
-    padding-block: 0.75rem;
-  }
-
-  .about__grid,
-  .about__values-grid {
-    gap: 0.875rem;
-  }
-
-  .about__summary-card,
-  .about-value-card {
-    border-radius: 18px;
-  }
-
-  .about__summary-card,
-  .about-value-card {
-    padding: 1rem;
-  }
-
-  .about__achievement-item {
-    gap: 0.625rem;
+  .about__text {
+    margin: 0;
   }
 }
 
 @media (min-width: 640px) {
-  .about__values-grid {
+  .about__values {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 992px) {
-  .about__grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 1.5rem;
-    align-items: stretch;
+  .about__intro {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
   }
 
-  .about__values-grid {
-    height: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, 1fr);
-    align-self: stretch;
-  }
-
-  .about-value-card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-}
-
-@media (min-width: 1280px) {
-  .about__grid {
-    gap: 2rem;
-  }
-
-  .about__summary-card {
-    padding: 2rem;
-  }
-
-  .about-value-card {
-    padding: 1.5rem;
-    height: auto;
-  }
-
-  .about__values-grid {
-    height: auto;
-    grid-template-rows: auto;
+  .about__values {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

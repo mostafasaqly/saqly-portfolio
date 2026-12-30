@@ -1,8 +1,15 @@
+import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  effect,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import {
   NonNullableFormBuilder,
@@ -14,14 +21,20 @@ import { RouterLink } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { finalize, timeout } from 'rxjs';
 
+import { SectionHeadingComponent } from '../../../shared/components/section-heading/section-heading.component';
+import { TiltCardDirective } from '../../../shared/directives/tilt-card.directive';
 import { TPipe } from '../../../shared/pipes/t.pipe';
+import { mountStage } from '../../../shared/three/mount-stage';
+import { supportsWebGL } from '../../../shared/three/webgl-support';
 import { realEmailValidator } from '../../../shared/validators/no-disposable-email.validator';
 import {
   isBotSubmission,
   noGibberishValidator,
 } from '../../../shared/validators/no-gibberish.validator';
+import { ThemeService } from '../../../core/services/theme.service';
 import { TranslationService } from '../../../core/services/translation.service';
 import { environment } from '../../../../environments/environment';
+import type { Book, BookshelfScene } from './bookshelf-scene';
 
 interface TrackCourse {
   title: string;
@@ -48,7 +61,14 @@ type SubmissionState = 'idle' | 'submitting' | 'success' | 'error';
 @Component({
   selector: 'app-individual-training-page',
   standalone: true,
-  imports: [ReactiveFormsModule, TPipe, RouterLink],
+  imports: [
+    DecimalPipe,
+    ReactiveFormsModule,
+    RouterLink,
+    SectionHeadingComponent,
+    TiltCardDirective,
+    TPipe,
+  ],
   templateUrl: './individual-training-page.component.html',
   styleUrl: './individual-training-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,8 +77,13 @@ export class IndividualTrainingPageComponent {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly http = inject(HttpClient);
   private readonly translationService = inject(TranslationService);
+  private readonly themeService = inject(ThemeService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly scene = signal<BookshelfScene | null>(null);
 
   readonly dir = this.translationService.dir;
+  readonly webgl = supportsWebGL();
   readonly instapayUrl = environment.instapayUrl;
 
   readonly submissionState = signal<SubmissionState>('idle');
@@ -263,6 +288,54 @@ export class IndividualTrainingPageComponent {
       },
     ],
   };
+
+  private readonly books = computed<Book[]>(() => {
+    const t = (key: string) => this.translationService.t(key);
+    const longest = Math.max(...this.tracks.map((track) => this.totalHours(track)));
+    return [
+      ...this.tracks.map((track) => ({
+        id: track.id,
+        // The bundle name goes on after a dash; the first part fits a spine.
+        title: t(track.trackKey + '.name').split(' — ')[0],
+        length: `${this.totalHours(track)} ${t('individual.hours')}`,
+        weight: this.totalHours(track) / longest,
+      })),
+      {
+        id: this.jsEverywhereTrack.id,
+        title: t('individual.jsEverywhere.name'),
+        length: t('individual.jsEverywhere.duration'),
+        weight: 0.6,
+      },
+    ];
+  });
+
+  constructor() {
+    afterNextRender(() => {
+      const canvas = this.canvas()?.nativeElement;
+      if (canvas) {
+        void this.loadScene(canvas);
+      }
+    });
+    effect(() => this.scene()?.setTheme(this.themeService.isDark()));
+    effect(() => this.scene()?.setBooks(this.books()));
+  }
+
+  private loadScene(canvas: HTMLCanvasElement): Promise<void> {
+    return mountStage(canvas, this.scene, this.destroyRef, async (reducedMotion) => {
+      const { BookshelfScene } = await import('./bookshelf-scene');
+      return () =>
+        new BookshelfScene(canvas, {
+          books: this.books(),
+          dark: this.themeService.isDark(),
+          reducedMotion,
+          onPick: (id) =>
+            document.getElementById(`track-${id}`)?.scrollIntoView({
+              behavior: reducedMotion ? 'auto' : 'smooth',
+              block: 'start',
+            }),
+        });
+    });
+  }
 
   readonly form = this.fb.group({
     fullName: this.fb.control('', [

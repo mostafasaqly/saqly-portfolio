@@ -1,109 +1,138 @@
 <div class="it-page" [attr.dir]="dir()">
 
   <!-- Hero -->
-  <section class="it-hero">
-    <div class="container it-hero__inner">
-      <span class="it-hero__eyebrow">{{ 'individual.eyebrow' | t }}</span>
-      <h1 class="it-hero__title">{{ 'individual.title' | t }}</h1>
-      <p class="it-hero__subtitle">{{ 'individual.subtitle' | t }}</p>
-      <span class="it-hero__price-note">{{ 'individual.priceNote' | t }}</span>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <div class="page-hero__copy">
+        <span class="page-hero__eyebrow">{{ 'individual.eyebrow' | t }}</span>
+        <h1 class="page-hero__title">{{ 'individual.title' | t }}</h1>
+        <p class="page-hero__subtitle">{{ 'individual.subtitle' | t }}</p>
+        <p class="it-price-note">{{ 'individual.priceNote' | t }}</p>
+      </div>
+
+      <!-- Every book repeats a track that is listed below. -->
+      <div class="page-hero__stage" aria-hidden="true">
+        @if (webgl) {
+          <canvas #canvas></canvas>
+        } @else {
+          <img src="assets/images/objects/track-bundle.webp" alt="" width="640" height="480" />
+        }
+      </div>
     </div>
   </section>
 
   <!-- Tracks grid -->
-  <section class="container it-courses">
-    <h2 class="it-section-title">{{ 'individual.tracks.title' | t }}</h2>
-    <p class="it-section-desc">{{ 'individual.tracks.desc' | t }}</p>
+  <section class="section page-section">
+    <div class="container">
+      <app-section-heading title="individual.tracks.title" description="individual.tracks.desc" align="center" />
 
-    <div class="it-preview-note">
-      <span class="it-preview-note__icon">▶</span>
-      <p>{{ 'individual.courses.previewNote' | t }}</p>
-    </div>
+      <p class="it-preview-note">{{ 'individual.courses.previewNote' | t }}</p>
 
-    <div class="it-grid">
-      @for (track of tracks; track track.id) {
-        <article
-          class="it-card"
-          [class.it-card--selected]="selectedTrack()?.id === track.id"
-          [class.it-card--featured]="track.featured"
-        >
-          <div class="it-card__body">
-            @if (track.featured) {
-              <span class="it-card__badge">{{ 'courses.packages.bestValue' | t }}</span>
-            }
-            <span class="it-card__level">{{ (track.trackKey + '.name') | t }}</span>
-            <h3 class="it-card__name">{{ (track.trackKey + '.name') | t }}</h3>
+      <div class="it-grid">
+        @for (track of tracks; track track.id) {
+          <article
+            class="it-card tilt-card"
+            [id]="'track-' + track.id"
+            [class.it-card--selected]="selectedTrack()?.id === track.id"
+            [class.it-card--featured]="track.featured"
+            appTiltCard
+            [tiltStrength]="track.featured ? 2 : 4"
+          >
+            <header class="it-card__header">
+              <div>
+                @if (track.featured) {
+                  <span class="it-card__badge">{{ 'courses.packages.bestValue' | t }}</span>
+                }
+                <h3 class="it-card__name">{{ (track.trackKey + '.name') | t }}</h3>
+                <p class="it-card__hours">
+                  {{ totalHours(track) }} {{ 'individual.hours' | t }} · {{ track.courses.length }} {{ 'courses.packages.coursesLabel' | t }}
+                </p>
+              </div>
+              <img
+                class="it-card__visual"
+                [src]="'assets/images/objects/track-' + track.id + '.webp'"
+                alt=""
+                width="640"
+                height="480"
+                loading="lazy"
+              />
+            </header>
 
             <ul class="it-card__courses">
               @for (course of track.courses; track course.url) {
                 <li>
-                  <a [href]="course.url" target="_blank" rel="noopener noreferrer">
-                    {{ course.title }}
-                  </a>
+                  <a [href]="course.url" target="_blank" rel="noopener noreferrer" dir="auto">{{ course.title }}</a>
                   <span class="it-card__course-hours">{{ course.hours }} {{ 'individual.hours' | t }}</span>
                 </li>
               }
             </ul>
 
-            <div class="it-card__meta">
-              <span class="it-card__hours">
-                {{ totalHours(track) }} {{ 'individual.hours' | t }} · {{ track.courses.length }} {{ 'courses.packages.coursesLabel' | t }}
-              </span>
-              <span class="it-card__price">
-                {{ track.price }} {{ 'individual.currency' | t }}
+            <footer class="it-card__footer">
+              <p class="it-card__price">
+                {{ track.price | number }} {{ 'individual.currency' | t }}
                 <span class="it-card__price-usd">{{ 'individual.priceUsd.prefix' | t }} ${{ track.priceUsd }}</span>
-              </span>
-            </div>
-          </div>
-          <div class="it-card__actions">
-            <button class="it-card__cta" type="button" (click)="selectTrack(track)">
-              {{ 'individual.card.selectTrack' | t }}
-            </button>
-          </div>
-        </article>
-      }
+              </p>
+              <button class="button button--primary" type="button" (click)="selectTrack(track)">
+                {{ 'individual.card.selectTrack' | t }}
+              </button>
+            </footer>
+          </article>
+        }
+      </div>
     </div>
   </section>
 
   <!-- JavaScript Everywhere — standalone program -->
-  <section class="container it-js-everywhere">
-    <div
-      class="it-card it-card--featured it-js-card"
-      [class.it-card--selected]="selectedTrack()?.id === jsEverywhereTrack.id"
-    >
-      <div class="it-card__body">
-        <span class="it-card__badge">{{ 'individual.jsEverywhere.badge' | t }}</span>
-        <span class="it-card__level">{{ 'individual.jsEverywhere.duration' | t }}</span>
-        <h3 class="it-card__name">{{ 'individual.jsEverywhere.name' | t }}</h3>
-        <p class="it-js-card__desc">{{ 'individual.jsEverywhere.desc' | t }}</p>
+  <section class="section page-section it-js">
+    <div class="container">
+      <article
+        class="it-card it-card--featured tilt-card"
+        [id]="'track-' + jsEverywhereTrack.id"
+        [class.it-card--selected]="selectedTrack()?.id === jsEverywhereTrack.id"
+        appTiltCard
+        [tiltStrength]="2"
+      >
+        <header class="it-card__header">
+          <div>
+            <span class="it-card__badge">{{ 'individual.jsEverywhere.badge' | t }}</span>
+            <h3 class="it-card__name">{{ 'individual.jsEverywhere.name' | t }}</h3>
+            <p class="it-card__hours">
+              {{ 'individual.jsEverywhere.duration' | t }} · {{ jsEverywhereTrack.courses.length }} {{ 'courses.packages.coursesLabel' | t }}
+            </p>
+            <p class="it-js__desc">{{ 'individual.jsEverywhere.desc' | t }}</p>
+          </div>
+          <img
+            class="it-card__visual"
+            src="assets/images/objects/js-everywhere.webp"
+            alt=""
+            width="640"
+            height="480"
+            loading="lazy"
+          />
+        </header>
 
-        <ul class="it-js-card__tracks">
+        <ol class="it-js__courses" dir="ltr">
           @for (course of jsEverywhereTrack.courses; track course.title) {
-            <li class="it-js-card__track">
-              <span class="it-js-card__track-num">{{ $index + 1 }}</span>
-              <div class="it-js-card__track-body">
+            <li>
+              <span class="it-js__number">{{ $index + 1 }}</span>
+              <div>
                 <strong>{{ course.title }}</strong>
                 <p>{{ course.desc }}</p>
               </div>
             </li>
           }
-        </ul>
+        </ol>
 
-        <div class="it-card__meta">
-          <span class="it-card__hours">
-            {{ 'individual.jsEverywhere.duration' | t }} · {{ jsEverywhereTrack.courses.length }} {{ 'courses.packages.coursesLabel' | t }}
-          </span>
-          <span class="it-card__price">
-            {{ jsEverywhereTrack.price }} {{ 'individual.currency' | t }}
+        <footer class="it-card__footer">
+          <p class="it-card__price">
+            {{ jsEverywhereTrack.price | number }} {{ 'individual.currency' | t }}
             <span class="it-card__price-usd">{{ 'individual.priceUsd.prefix' | t }} ${{ jsEverywhereTrack.priceUsd }}</span>
-          </span>
-        </div>
-      </div>
-      <div class="it-card__actions">
-        <button class="it-card__cta" type="button" (click)="selectTrack(jsEverywhereTrack)">
-          {{ 'individual.card.selectTrack' | t }}
-        </button>
-      </div>
+          </p>
+          <button class="button button--primary" type="button" (click)="selectTrack(jsEverywhereTrack)">
+            {{ 'individual.card.selectTrack' | t }}
+          </button>
+        </footer>
+      </article>
     </div>
   </section>
 

@@ -4,12 +4,13 @@ import { SectionHeadingComponent } from '../../../../shared/components/section-h
 import { PORTFOLIO_CONFIG } from '../../../../core/config/portfolio.config';
 import { TranslationService } from '../../../../core/services/translation.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
-import { TiltCardDirective } from '../../../../shared/directives/tilt-card.directive';
+
+type Links = { links: readonly { label: string; url: string }[] };
 
 @Component({
   selector: 'app-projects-section',
   standalone: true,
-  imports: [SectionContainerComponent, SectionHeadingComponent, TPipe, TiltCardDirective],
+  imports: [SectionContainerComponent, SectionHeadingComponent, TPipe],
   templateUrl: './projects-section.component.html',
   styleUrl: './projects-section.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,48 +19,95 @@ export class ProjectsSectionComponent {
   private readonly translationService = inject(TranslationService);
 
   readonly dir = this.translationService.dir;
-  readonly projects = computed(() => PORTFOLIO_CONFIG.projects);
+  readonly projects = PORTFOLIO_CONFIG.projects;
+  readonly current = signal(0);
 
-  readonly pageSize = 2;
-  readonly currentPage = signal(1);
+  /** How far the ring is being dragged, in cards. */
+  readonly drag = signal(0);
+  private dragStart: { id: number; x: number; width: number } | null = null;
+  private dragged = false;
 
-  readonly totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.projects().length / this.pageSize))
-  );
+  /** Where every card stands on the ring, relative to the current one. */
+  readonly places = computed(() => {
+    const count = this.projects.length;
+    const direction = this.dir() === 'rtl' ? -1 : 1;
 
-  readonly paginatedProjects = computed(() => {
-    const start = (this.currentPage() - 1) * this.pageSize;
-    const end = start + this.pageSize;
-    return this.projects().slice(start, end);
+    return this.projects.map((_, index) => {
+      const steps = index - this.current() + this.drag();
+      const offset = ((((steps + count / 2) % count) + count) % count) - count / 2;
+      const distance = Math.abs(offset);
+      const side = Math.sign(offset) * direction;
+      const near = Math.min(distance, 1);
+      const x = side * (near * 62 + Math.max(0, distance - 1) * 30);
+      const depth = -(near * 260 + Math.max(0, distance - 1) * 220);
+      const turn = -side * near * 38;
+
+      return {
+        transform: `translateX(${x.toFixed(2)}%) translateZ(${depth.toFixed(1)}px) rotateY(${turn.toFixed(2)}deg)`,
+        opacity: Math.min(1, Math.max(0, 2.6 - distance)),
+        order: 10 - Math.round(distance),
+      };
+    });
   });
 
-  readonly pages = computed(() =>
-    Array.from({ length: this.totalPages() }, (_, index) => index + 1)
-  );
-
-  hasGithubLink(project: { links: { label: string; url: string }[] }): boolean {
+  hasGithubLink(project: Links): boolean {
     return project.links.some((link) => link.url.includes('github.com'));
   }
 
-  hasVideoLink(project: { links: { label: string; url: string }[] }): boolean {
+  hasVideoLink(project: Links): boolean {
     return project.links.some(
-      (link) => link.url.includes('youtu.be') || link.url.includes('youtube.com')
+      (link) => link.url.includes('youtu.be') || link.url.includes('youtube.com'),
     );
   }
 
-  goToPage(page: number): void {
-    if (page < 1 || page > this.totalPages()) {
+  select(index: number): void {
+    if (this.dragged) {
       return;
     }
-
-    this.currentPage.set(page);
+    this.current.set(index);
   }
 
-  goToPreviousPage(): void {
-    this.goToPage(this.currentPage() - 1);
+  step(by: number): void {
+    const count = this.projects.length;
+    this.current.update((index) => (index + by + count) % count);
   }
 
-  goToNextPage(): void {
-    this.goToPage(this.currentPage() + 1);
+  startDrag(event: PointerEvent): void {
+    this.dragged = false;
+    if (event.button !== 0) {
+      return;
+    }
+    const ring = event.currentTarget as HTMLElement;
+    const width = ring.firstElementChild?.clientWidth ?? ring.clientWidth;
+    this.dragStart = { id: event.pointerId, x: event.clientX, width };
+  }
+
+  moveDrag(event: PointerEvent): void {
+    const start = this.dragStart;
+    if (!start || event.pointerId !== start.id) {
+      return;
+    }
+    const distance = event.clientX - start.x;
+    if (!this.dragged) {
+      if (Math.abs(distance) < 8) {
+        return;
+      }
+      this.dragged = true;
+      (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    }
+    const direction = this.dir() === 'rtl' ? -1 : 1;
+    this.drag.set(Math.max(-1, Math.min(1, (distance / start.width) * 1.4)) * direction);
+  }
+
+  endDrag(event: PointerEvent): void {
+    if (event.pointerId !== this.dragStart?.id) {
+      return;
+    }
+    this.dragStart = null;
+    const drag = this.drag();
+    this.drag.set(0);
+    if (Math.abs(drag) > 0.18) {
+      this.step(-Math.sign(drag));
+    }
   }
 }

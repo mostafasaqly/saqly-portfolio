@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslationService } from '../../../../core/services/translation.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
 import { SectionContainerComponent } from '../../../../shared/components/section-container/section-container.component';
+import { TiltCardDirective } from '../../../../shared/directives/tilt-card.directive';
 import { SectionHeadingComponent } from '../../../../shared/components/section-heading/section-heading.component';
 
 type BadgeType = 'npm' | 'vscode';
@@ -20,7 +21,7 @@ interface OpenSourceItem {
 @Component({
   selector: 'app-opensource-section',
   standalone: true,
-  imports: [TPipe, SectionContainerComponent, SectionHeadingComponent],
+  imports: [TPipe, SectionContainerComponent, SectionHeadingComponent, TiltCardDirective],
   templateUrl: './opensource-section.component.html',
   styleUrl: './opensource-section.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

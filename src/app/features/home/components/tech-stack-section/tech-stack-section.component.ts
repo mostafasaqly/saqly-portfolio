@@ -1,11 +1,26 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { SectionContainerComponent } from '../../../../shared/components/section-container/section-container.component';
 import { SectionHeadingComponent } from '../../../../shared/components/section-heading/section-heading.component';
+import { ThemeService } from '../../../../core/services/theme.service';
 import { TranslationService } from '../../../../core/services/translation.service';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
+import { supportsWebGL } from '../../../../shared/three/webgl-support';
+import type { KeyboardScene } from './keyboard-scene';
 
 interface TechCategory {
   title: string;
+  summary: string;
+  /** The first item is the main tool of the category: its key is blue. */
   items: string[];
 }
 
@@ -19,14 +34,23 @@ interface TechCategory {
 })
 export class TechStackSectionComponent {
   private readonly translationService = inject(TranslationService);
+  private readonly themeService = inject(ThemeService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
 
   readonly dir = this.translationService.dir;
+  readonly webgl = supportsWebGL();
+  readonly scene = signal<KeyboardScene | null>(null);
+  readonly hovered = signal<string | null>(null);
 
-  readonly techCategories = computed<TechCategory[]>(() => [
+  readonly techCategories: TechCategory[] = [
     {
       title: 'tech.categories.frontend',
+      summary: 'tech.stats.angular',
       items: [
-        'Angular 21',
+        'Angular',
+        'React',
+        'Vue',
         'TypeScript',
         'JavaScript',
         'HTML5',
@@ -37,52 +61,95 @@ export class TechStackSectionComponent {
     },
     {
       title: 'tech.categories.mobile',
-      items: [
-        'Ionic',
-        'Capacitor',
-        'Responsive Design',
-        'Mobile-first UI',
-        'RTL / LTR',
-      ],
+      summary: 'tech.stats.ionic',
+      items: ['Ionic', 'Capacitor', 'Responsive Design', 'Mobile-first UI', 'RTL / LTR'],
     },
     {
       title: 'tech.categories.backend',
-      items: [
-        'NestJS',
-        'PostgreSQL',
-        'REST APIs',
-        'Auth & Validation',
-        'Database Design',
-      ],
+      summary: 'tech.stats.backend',
+      items: ['NestJS', 'PostgreSQL', 'REST APIs', 'Auth & Validation', 'Database Design'],
     },
     {
       title: 'tech.categories.design',
-      items: [
-        'Figma',
-        'UI/UX Design',
-        'Design Systems',
-        'Wireframing',
-        'User Flows',
-      ],
+      summary: 'tech.stats.design',
+      items: ['Figma', 'UI/UX Design', 'Design Systems', 'Wireframing', 'User Flows'],
     },
-  ]);
+    {
+      title: 'tech.categories.desktopDevops',
+      summary: 'tech.stats.desktopDevops',
+      items: ['Electron', 'Docker', 'GitHub Actions'],
+    },
+  ];
 
-  readonly quickStats = computed(() => [
-    {
-      value: 'Angular',
-      label: 'tech.stats.angular',
-    },
-    {
-      value: 'Ionic',
-      label: 'tech.stats.ionic',
-    },
-    {
-      value: 'NestJS',
-      label: 'tech.stats.backend',
-    },
-    {
-      value: 'UI/UX',
-      label: 'tech.stats.design',
-    },
-  ]);
+  constructor() {
+    afterNextRender(() => this.loadWhenNear());
+    effect(() => this.scene()?.setTheme(this.themeService.isDark()));
+  }
+
+  private loadWhenNear(): void {
+    const canvas = this.canvas()?.nativeElement;
+    if (!canvas) {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          void this.load(canvas);
+        }
+      },
+      { rootMargin: '1200px 0px' },
+    );
+    observer.observe(canvas);
+    this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  private async load(canvas: HTMLCanvasElement): Promise<void> {
+    const [{ KeyboardScene }] = await Promise.all([
+      import('./keyboard-scene'),
+      document.fonts.load('600 48px Cairo', 'Angular').catch(() => []),
+    ]);
+    if (this.destroyRef.destroyed) {
+      return;
+    }
+
+    const scene = new KeyboardScene(canvas, {
+      rows: this.techCategories.map((category) => category.items),
+      dark: this.themeService.isDark(),
+      reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      onHover: (name) => this.hovered.set(name),
+    });
+    const abort = new AbortController();
+    this.destroyRef.onDestroy(() => {
+      abort.abort();
+      scene.dispose();
+    });
+
+    const options = { passive: true, signal: abort.signal };
+    const onScroll = () => {
+      const rect = canvas.getBoundingClientRect();
+      scene.setProgress((innerHeight - rect.top) / (innerHeight + rect.height));
+    };
+    addEventListener('scroll', onScroll, options);
+    canvas.addEventListener(
+      'pointermove',
+      (event) => {
+        scene.setPointer(event.clientX, event.clientY);
+        scene.hover(true);
+      },
+      options,
+    );
+    canvas.addEventListener('pointerleave', () => scene.hover(false), options);
+    canvas.addEventListener(
+      'click',
+      (event) => {
+        scene.setPointer(event.clientX, event.clientY);
+        scene.hover(true);
+        scene.click();
+      },
+      options,
+    );
+    onScroll();
+    this.scene.set(scene);
+  }
 }

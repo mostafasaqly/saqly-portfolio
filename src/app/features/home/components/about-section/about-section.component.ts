@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { SectionContainerComponent } from '../../../../shared/components/section-container/section-container.component';
 import { SectionHeadingComponent } from '../../../../shared/components/section-heading/section-heading.component';
 import { TranslationService } from '../../../../core/services/translation.service';
+import { TiltCardDirective } from '../../../../shared/directives/tilt-card.directive';
 import { TPipe } from '../../../../shared/pipes/t.pipe';
 
 @Component({
   selector: 'app-about-section',
   standalone: true,
-  imports: [SectionContainerComponent, SectionHeadingComponent, TPipe],
+  imports: [SectionContainerComponent, SectionHeadingComponent, TiltCardDirective, TPipe],
   templateUrl: './about-section.component.html',
   styleUrl: './about-section.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

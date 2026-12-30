@@ -25,18 +25,20 @@
 .contact-info-card,
 .contact-form {
   border: 1px solid var(--color-border);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-card) 92%, white 8%),
-      var(--color-card)
-    );
-  border-radius: 24px;
+  background: var(--color-card);
+  border-radius: 16px;
   box-shadow: var(--shadow-sm);
 }
 
 .contact-info-card {
   padding: 1.5rem;
+}
+
+.contact-info-card__visual {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  margin: 0 auto 24px;
 }
 
 .contact-info-card__title {
@@ -61,16 +63,14 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.95rem 1rem;
-  border-radius: 18px;
-  background: var(--color-primary-soft);
-  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
 }
 
 .contact-info-item__label {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-text-muted);
 }
 
 .contact-info-item__value {
@@ -110,7 +110,7 @@
   width: 100%;
   min-height: 52px;
   padding: 0.9rem 1rem;
-  border-radius: 16px;
+  border-radius: 10px;
   border: 1px solid var(--color-border);
   background: var(--color-bg);
   color: var(--color-text);
@@ -188,18 +188,16 @@
 .contact-form__submit {
   width: 100%;
   min-height: 52px;
-  border: 1px solid var(--color-primary);
-  border-radius: 16px;
-  background: var(--color-primary);
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-primary-strong);
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
   transition:
     transform var(--transition-base),
-    opacity var(--transition-base),
-    box-shadow var(--transition-base);
-  box-shadow: var(--shadow-sm);
+    opacity var(--transition-base);
 }
 
 .contact-form__submit:hover:not(:disabled) {
@@ -251,6 +249,15 @@
 
   .contact-info-card {
     height: 100%;
+  }
+
+  // The message takes the height that is left next to the info card.
+  .form-field--message {
+    flex: 1;
+  }
+
+  .form-field__control--textarea {
+    flex: 1;
   }
 
   .contact-form__actions {

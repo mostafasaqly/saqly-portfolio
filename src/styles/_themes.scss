@@ -1,31 +1,38 @@
 :root,
 [data-theme='light'] {
-  --color-bg: #f8fafc;
+  --color-bg: #f5f7fa;
   --color-surface: rgba(255, 255, 255, 0.85);
   --color-card: #ffffff;
   --color-text: #0f172a;
   --color-text-muted: #475569;
   --color-border: #e2e8f0;
+  --color-raised: #eceff4;
+  --color-edge: #c6cedb;
   --color-primary: #2563eb;
+  --color-primary-strong: #2563eb;
   --color-primary-soft: #dbeafe;
-
+  --color-positive: #16a34a;
 
   --scrollbar-track: #e2e8f0;
-  --scrollbar-thumb: #000000;
-  --scrollbar-thumb-hover: #94a3b8;
+  --scrollbar-thumb: #94a3b8;
+  --scrollbar-thumb-hover: #64748b;
 }
 
 [data-theme='dark'] {
-  --color-bg: #020617;
-  --color-surface: rgba(15, 23, 42, 0.88);
-  --color-card: #0f172a;
+  --color-bg: #0b0d14;
+  --color-surface: rgba(15, 18, 27, 0.88);
+  --color-card: #12161f;
   --color-text: #e2e8f0;
   --color-text-muted: #94a3b8;
-  --color-border: #1e293b;
+  --color-border: #232936;
+  --color-raised: #1a1f2b;
+  --color-edge: #2c3547;
   --color-primary: #3b82f6;
+  --color-primary-strong: #2563eb;
   --color-primary-soft: rgba(59, 130, 246, 0.15);
+  --color-positive: #4cc38a;
 
-  --scrollbar-track: #0f172a;
+  --scrollbar-track: #0f121b;
   --scrollbar-thumb: #334155;
   --scrollbar-thumb-hover: #475569;
 }

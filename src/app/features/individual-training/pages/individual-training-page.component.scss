@@ -3,330 +3,174 @@
 }
 
 .it-page {
-  min-height: 100vh;
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(48px, 6vw, 80px);
 }
 
 // ── Hero ───────────────────────────────────────────────────────────────────────
 
-.it-hero {
-  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 4rem);
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--color-primary) 7%, var(--color-surface)),
-    var(--color-surface)
-  );
-  border-bottom: 1px solid var(--color-border);
-  text-align: center;
-}
-
-.it-hero__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.it-hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.it-hero__title {
-  margin: 0;
-  font-size: clamp(1.75rem, 3vw + 1rem, 3rem);
-  font-weight: 900;
-  line-height: 1.2;
+.it-price-note {
+  margin: 20px 0 0;
   color: var(--color-text);
-  text-wrap: balance;
-  max-width: 720px;
+  font-weight: 500;
 }
 
-.it-hero__subtitle {
-  margin: 0;
-  font-size: clamp(0.95rem, 1.2vw + 0.5rem, 1.1rem);
-  color: var(--color-text-muted);
-  line-height: 1.8;
-  max-width: 580px;
-}
-
-.it-hero__price {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  padding: 1rem 2rem;
-  border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, var(--color-border));
-  background: var(--color-card);
-  margin-top: 0.5rem;
-}
-
-.it-hero__price-row {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.6rem;
-}
-
-.it-hero__price-old {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-text-muted);
-  text-decoration: line-through;
-  text-decoration-color: #e53e3e;
-}
-
-.it-hero__price-value {
-  font-size: 1.8rem;
-  font-weight: 900;
-  color: var(--color-primary);
-  line-height: 1;
-}
-
-.it-hero__price-note {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
-}
-
-// ── Section heads ───────────────────────────────────────────────────────────────
-
-.it-courses {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-}
-
-.it-section-title {
-  margin: 0 0 0.5rem;
-  text-align: center;
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  font-weight: 900;
-  color: var(--color-text);
-}
-
-.it-section-desc {
-  margin: 0 auto 1.5rem;
-  text-align: center;
-  color: var(--color-text-muted);
-  font-size: 1rem;
-  line-height: 1.7;
-  max-width: 560px;
-}
-
-// ── Preview note banner ───────────────────────────────────────────────────────────
+// ── Tracks ─────────────────────────────────────────────────────────────────────
 
 .it-preview-note {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  max-width: 720px;
-  margin: 0 auto clamp(2rem, 4vw, 2.5rem);
-  padding: 1.1rem 1.5rem;
-  border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
-  background: linear-gradient(
-    135deg,
-    var(--color-primary-soft),
-    color-mix(in srgb, var(--color-primary) 4%, var(--color-card))
-  );
-
-  p {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    color: var(--color-text);
-    font-weight: 500;
-  }
+  max-width: 68ch;
+  margin: -16px auto 40px;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  text-align: center;
 }
 
-.it-preview-note__icon {
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 0.85rem;
-  padding-inline-start: 0.15rem;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary) 35%, transparent);
+:host-context(html[dir='rtl']) .it-preview-note {
+  text-align: center;
 }
-
-// ── Courses grid ─────────────────────────────────────────────────────────────────
 
 .it-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 24px;
 
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .it-card {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem;
-  border-radius: 20px;
-  border: 1px solid var(--color-border);
-  background: var(--color-card);
-  transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base);
+  padding: 24px;
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-  }
-
-  &--selected {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 2px var(--color-primary), var(--shadow-md);
+  @media (min-width: 900px) {
+    padding: 32px;
   }
 }
 
-.it-card__body {
+.it-card--selected {
+  border-color: var(--color-primary);
+  outline: 1px solid var(--color-primary);
+}
+
+.it-card--featured {
+  border-color: var(--color-primary);
+
+  @media (min-width: 900px) {
+    grid-column: 1 / -1;
+
+    .it-card__visual {
+      width: 320px;
+    }
+
+    .it-card__courses {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+    }
+  }
+}
+
+.it-card__header {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  flex: 1;
+  justify-content: space-between;
+  gap: 12px;
+  transform-style: preserve-3d;
 }
 
-.it-card__level {
-  align-self: flex-start;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  background: var(--color-primary-soft);
+.it-card__badge {
+  display: block;
+  margin-bottom: 8px;
   color: var(--color-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 .it-card__name {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 800;
-  line-height: 1.45;
   color: var(--color-text);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.it-card__badge {
+.it-card__hours {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.it-card__visual {
+  flex-shrink: 0;
   align-self: flex-start;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f59e0b, #ef4444);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  width: clamp(120px, 34vw, 200px);
+  height: auto;
+
+  // On a tall, narrow card the perspective would push it over the edge.
+  @media (min-width: 900px) {
+    transform: translateZ(56px);
+  }
 }
 
 .it-card__courses {
   list-style: none;
+  display: grid;
+  margin: 20px 0 24px;
   padding: 0;
-  margin: 0.25rem 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
 
   li {
     display: flex;
-    justify-content: space-between;
     align-items: baseline;
-    gap: 0.5rem;
-    padding: 0.5rem 0.7rem;
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--color-primary) 4%, transparent);
-    border: 1px solid var(--color-border);
-    font-size: 0.85rem;
-    line-height: 1.4;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px;
+    border-top: 1px solid var(--color-border);
+    line-height: 1.6;
   }
 
   a {
     color: var(--color-text);
+    font-size: 0.9375rem;
     text-decoration: none;
-    font-weight: 600;
-    flex: 1;
 
     &:hover {
       color: var(--color-primary);
       text-decoration: underline;
+      text-underline-offset: 4px;
     }
   }
 }
 
 .it-card__course-hours {
+  flex-shrink: 0;
   color: var(--color-text-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  white-space: nowrap;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.it-card--featured {
-  border-color: var(--color-primary);
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--color-primary) 6%, var(--color-card)),
-    var(--color-card)
-  );
-  box-shadow: var(--shadow-md);
-
-  // Span both columns on large screens, like the /courses bundle card
-  @media (min-width: 768px) {
-    grid-column: 1 / -1;
-
-    // Lay the course list into two columns so it fills the full width
-    .it-card__courses {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.5rem 0.75rem;
-    }
-  }
-}
-
-.it-card__meta {
+.it-card__footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 16px;
   margin-top: auto;
 }
 
-.it-card__hours {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
-}
-
 .it-card__price {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.2rem;
-  font-size: 1rem;
-  font-weight: 900;
-  color: var(--color-primary);
-  text-align: end;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
 
 .it-card__price-usd {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
+  display: block;
   color: var(--color-text-muted);
-  letter-spacing: 0.01em;
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
 .it-pay-box__amount-usd,
@@ -334,150 +178,62 @@
   display: block;
   margin-top: 0.2rem;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
-}
-
-.it-card__price-old {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--color-text-muted);
-  text-decoration: line-through;
-  text-decoration-color: #e53e3e;
-  margin-inline-end: 0.35rem;
-}
-
-.it-card__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.it-card__preview {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  min-height: 44px;
-  padding: 0.7rem 1.25rem;
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
-  background: transparent;
-  color: var(--color-primary);
-  font: inherit;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition:
-    transform var(--transition-base),
-    background-color var(--transition-base),
-    border-color var(--transition-base);
-
-  &::before {
-    content: '▶';
-    font-size: 0.7rem;
-  }
-
-  &:hover {
-    transform: translateY(-2px);
-    background: var(--color-primary-soft);
-    border-color: var(--color-primary);
-  }
-}
-
-.it-card__cta {
-  width: 100%;
-  min-height: 46px;
-  padding: 0.8rem 1.25rem;
-  border-radius: 14px;
-  border: 1px solid var(--color-primary);
-  background: var(--color-primary);
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: transform var(--transition-base), background-color var(--transition-base);
-
-  &:hover {
-    transform: translateY(-2px);
-    background: color-mix(in srgb, var(--color-primary) 88%, black);
-  }
 }
 
 // ── JavaScript Everywhere (standalone program) ─────────────────────────────────
 
-.it-js-everywhere {
-  padding-block: 0 clamp(2.5rem, 5vw, 4rem);
+.it-js {
+  padding-top: 0;
 }
 
-.it-js-card {
-  max-width: 900px;
-  margin-inline: auto;
-}
-
-.it-js-card__desc {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.7;
+.it-js__desc {
+  max-width: 60ch;
+  margin: 12px 0 0;
   color: var(--color-text-muted);
+  line-height: 1.8;
 }
 
-.it-js-card__tracks {
+.it-js__courses {
   list-style: none;
-  padding: 0;
-  margin: 0.25rem 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-
-  @media (min-width: 768px) {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.it-js-card__track {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
-  padding: 0.9rem 1rem;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--color-primary) 4%, transparent);
-  border: 1px solid var(--color-border);
-}
-
-.it-js-card__track-num {
-  flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
   display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  font-weight: 800;
-  font-size: 0.85rem;
-}
+  margin: 24px 0;
+  padding: 0;
 
-.it-js-card__track-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 8px;
+    padding-block: 16px;
+    border-top: 1px solid var(--color-border);
+    text-align: left;
+  }
 
   strong {
-    font-size: 0.92rem;
-    font-weight: 800;
     color: var(--color-text);
+    font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   p {
-    margin: 0;
-    font-size: 0.82rem;
-    line-height: 1.6;
+    margin: 4px 0 0;
     color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.7;
   }
+}
+
+.it-js__number {
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 // ── Enroll section ───────────────────────────────────────────────────────────────
@@ -512,14 +268,14 @@
 
 .it-form-card__eyebrow {
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-primary);
 }
 
 .it-form-card__course {
   margin: 0;
   font-size: 1.2rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--color-text);
 }
@@ -558,7 +314,7 @@
 
 .form-field__label {
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text);
 }
 
@@ -626,16 +382,16 @@
   padding: 0.55rem 1.25rem;
   border-radius: 12px;
   border: 1px solid var(--color-primary);
-  background: var(--color-primary);
+  background: var(--color-primary-strong);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.88rem;
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.2s ease;
 
   &:hover {
     transform: translateY(-1px);
-    background: color-mix(in srgb, var(--color-primary) 88%, black);
+    background: color-mix(in srgb, var(--color-primary-strong) 88%, white);
   }
 
   &--remove {
@@ -651,14 +407,14 @@
 .it-coupon__success {
   margin: 0;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #16a34a;
 }
 
 .it-pay-box__amount-old {
   margin-inline-end: 0.4rem;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
   text-decoration: line-through;
   opacity: 0.75;
@@ -686,13 +442,13 @@
   strong {
     color: var(--color-text);
     font-size: 0.95rem;
-    font-weight: 800;
+    font-weight: 600;
   }
 }
 
 .it-pay-box__amount {
   font-size: 1.05rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--color-primary);
 }
 
@@ -716,16 +472,16 @@
   min-height: 42px;
   padding: 0.55rem 1rem;
   border-radius: 12px;
-  background: var(--color-primary);
+  background: var(--color-primary-strong);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.88rem;
   text-decoration: none;
   transition: transform 0.2s ease, background-color 0.2s ease;
 
   &:hover {
     transform: translateY(-1px);
-    background: color-mix(in srgb, var(--color-primary) 88%, black);
+    background: color-mix(in srgb, var(--color-primary-strong) 88%, white);
   }
 
   &--alt {
@@ -763,11 +519,11 @@
   padding: 0.9rem 1.5rem;
   border-radius: 14px;
   border: none;
-  background: var(--color-primary);
+  background: var(--color-primary-strong);
   color: #fff;
   font: inherit;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s ease, transform 0.2s ease;
 
@@ -826,7 +582,7 @@
   background: color-mix(in srgb, var(--color-primary) 15%, transparent);
   color: var(--color-primary);
   font-size: 1.5rem;
-  font-weight: 900;
+  font-weight: 600;
   display: grid;
   place-items: center;
   border: 2px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
@@ -835,14 +591,14 @@
 .it-payment__title {
   margin: 0;
   font-size: 1.4rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--color-text);
 }
 
 .it-payment__course {
   margin: 0;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-primary);
   line-height: 1.4;
 }
@@ -879,9 +635,9 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--color-primary-strong);
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
   display: grid;
   place-items: center;
 }
@@ -906,13 +662,13 @@
   border-radius: 10px;
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  font-weight: 900;
+  font-weight: 600;
   font-size: 1.05rem;
 }
 
 .it-step__amount-old {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-muted);
   text-decoration: line-through;
   text-decoration-color: #e53e3e;
@@ -925,9 +681,9 @@
   align-items: center;
   padding: 0.7rem 1.5rem;
   border-radius: 12px;
-  background: var(--color-primary);
+  background: var(--color-primary-strong);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
 

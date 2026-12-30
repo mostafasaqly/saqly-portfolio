@@ -10,7 +10,6 @@
 .scroll-progress__bar {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--color-primary), #8b5cf6);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  background: var(--color-primary);
   transition: width 0.1s linear;
 }

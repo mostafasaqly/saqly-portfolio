@@ -5,7 +5,38 @@ export const PORTFOLIO_CONFIG = {
   appName: 'Mostafa Saqly Portfolio',
 
   projects: [
-    // 🔥 Featured Projects
+    // Live products
+    {
+      id: 'swoimy',
+      title: 'projects.items.swoimy.title',
+      category: 'projects.category.saas',
+      description: 'projects.items.swoimy.description',
+      stack: ['SaaS', 'AI Assistant', 'Billing', 'Arabic / English'],
+      highlights: [
+        'projects.items.swoimy.highlight1',
+        'projects.items.swoimy.highlight2',
+        'projects.items.swoimy.highlight3',
+      ],
+      links: [{ label: 'projects.actions.visitSite', url: 'https://swoimy.io' }],
+      featured: true,
+    },
+
+    {
+      id: 'mahaly',
+      title: 'projects.items.mahaly.title',
+      category: 'projects.category.saas',
+      description: 'projects.items.mahaly.description',
+      stack: ['Angular', 'SaaS', 'Offline POS', 'Arabic / English'],
+      highlights: [
+        'projects.items.mahaly.highlight1',
+        'projects.items.mahaly.highlight2',
+        'projects.items.mahaly.highlight3',
+      ],
+      links: [{ label: 'projects.actions.visitSite', url: 'https://mahaly.swoimy.io' }],
+      featured: true,
+    },
+
+    // Featured projects
     {
       id: 'platzi-dashboard',
       title: 'projects.items.platzi.title',

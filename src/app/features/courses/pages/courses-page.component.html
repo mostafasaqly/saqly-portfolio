@@ -1,207 +1,224 @@
 <div class="courses-page" [attr.dir]="dir()">
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <div class="page-hero__copy">
+        <span class="page-hero__eyebrow">{{ 'courses.eyebrow' | t }}</span>
+        <h1 class="page-hero__title">{{ 'courses.hero.title' | t }}</h1>
+        <p class="page-hero__subtitle">{{ 'courses.hero.subtitle' | t }}</p>
 
-  <!-- Hero Section -->
-  <section class="courses-hero">
-    <div class="container courses-hero__inner">
-      <span class="courses-hero__eyebrow">{{ 'courses.eyebrow' | t }}</span>
-      <h1 class="courses-hero__title">{{ 'courses.hero.title' | t }}</h1>
-      <p class="courses-hero__subtitle">{{ 'courses.hero.subtitle' | t }}</p>
+        <a class="button button--primary hero-cta" [href]="calendlyUrl" target="_blank" rel="noopener noreferrer">
+          {{ 'courses.cta.schedule' | t }}
+        </a>
 
-      <div class="courses-hero__stats">
-        <div class="stat-pill">
-          <span class="stat-pill__value">10</span>
-          <span class="stat-pill__label">{{ 'courses.stats.courses' | t }}</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-pill__value">120+</span>
-          <span class="stat-pill__label">{{ 'courses.stats.hours' | t }}</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-pill__value">1,000</span>
-          <span class="stat-pill__label">{{ 'courses.stats.seats' | t }}</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-pill__value">30</span>
-          <span class="stat-pill__label">{{ 'courses.stats.days' | t }}</span>
-        </div>
+        <dl class="hero-stats">
+          @for (stat of stats; track stat.label) {
+            <div class="hero-stats__item">
+              <dt>{{ stat.label | t }}</dt>
+              <dd dir="ltr">{{ stat.value }}</dd>
+            </div>
+          }
+        </dl>
       </div>
 
-      <a class="courses-hero__cta" [href]="calendlyUrl" target="_blank" rel="noopener noreferrer">
-        {{ 'courses.cta.schedule' | t }}
-      </a>
+      <div class="page-hero__stage" aria-hidden="true">
+        @if (webgl) {
+          <canvas #canvas></canvas>
+        } @else {
+          <img src="assets/images/objects/track-bundle.webp" alt="" width="640" height="480" />
+        }
+      </div>
     </div>
   </section>
 
-  <!-- Notice Banner -->
   <div class="container">
-    <div class="notice-banner">
-      <span class="notice-banner__icon">⚠️</span>
-      <p class="notice-banner__text">{{ 'courses.notice' | t }}</p>
+    <div class="notice">
+      <svg class="notice__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7.5v5.5M12 16.5v.01" />
+      </svg>
+      <p class="notice__text">{{ 'courses.notice' | t }}</p>
     </div>
   </div>
 
-  <!-- ROI Flip Cards Section -->
-  <section class="roi-section">
-    <div class="container">
-      <div class="roi-section__heading">
-        <h2 class="roi-section__title">{{ 'courses.roi.title' | t }}</h2>
-        <p class="roi-section__desc">{{ 'courses.roi.desc' | t }}</p>
-      </div>
+  <div appRevealOnScroll>
+    <section class="section page-section">
+      <div class="container">
+        <app-section-heading title="courses.roi.title" description="courses.roi.desc" align="center" />
 
-      <div class="roi-flip-grid">
-        @for (roi of roiCards; track roi.id) {
-          <div
-            class="roi-flip"
-            [class.roi-flip--flipped]="flippedCard() === roi.id"
-            (click)="toggleFlip(roi.id)"
-            (keydown.enter)="toggleFlip(roi.id)"
-            (keydown.space)="toggleFlip(roi.id)"
-            role="button"
-            tabindex="0"
-            [attr.aria-pressed]="flippedCard() === roi.id"
-          >
-            <div class="roi-flip__inner">
-              <!-- Front -->
-              <div class="roi-flip__front">
-                <div class="roi-flip__track">{{ roi.trackKey + '.name' | t }}</div>
-                <div class="roi-flip__price">${{ roi.packagePrice }}</div>
-                <p class="roi-flip__price-label">{{ 'courses.roi.packageCost' | t }}</p>
-                <div class="roi-flip__hint">{{ 'courses.roi.tapToSeeProfit' | t }} →</div>
-              </div>
-              <!-- Back -->
-              <div class="roi-flip__back">
-                <div class="roi-flip__track">{{ roi.trackKey + '.name' | t }}</div>
-                <div class="roi-flip__calc">
-                  <div class="roi-flip__row">
-                    <span>{{ 'courses.roi.cost' | t }}</span>
-                    <span class="roi-flip__val--cost">${{ roi.packagePrice }}</span>
-                  </div>
-                  <div class="roi-flip__row">
-                    <span>{{ 'courses.roi.seats' | t }}</span>
-                    <span>{{ roi.seats }}</span>
-                  </div>
-                  <div class="roi-flip__row">
-                    <span>{{ 'courses.roi.sellPrice' | t }}</span>
-                    <span>${{ roi.sellPerSeat }} / {{ 'courses.roi.seat' | t }}</span>
-                  </div>
-                  <div class="roi-flip__divider"></div>
-                  <div class="roi-flip__row roi-flip__row--profit">
-                    <span>{{ 'courses.roi.netProfit' | t }}</span>
-                    <span class="roi-flip__val--profit">${{ roi.profit }}</span>
-                  </div>
+        <div class="roi-grid">
+          @for (roi of roiCards; track roi.id) {
+            <div
+              class="roi-flip"
+              [class.roi-flip--flipped]="flippedCard() === roi.id"
+              (click)="toggleFlip(roi.id)"
+              (keydown.enter)="toggleFlip(roi.id)"
+              (keydown.space)="$event.preventDefault(); toggleFlip(roi.id)"
+              role="button"
+              tabindex="0"
+              [attr.aria-pressed]="flippedCard() === roi.id"
+            >
+              <div class="roi-flip__inner">
+                <div class="roi-flip__face roi-flip__front">
+                  <img
+                    class="roi-flip__visual"
+                    [src]="'assets/images/objects/track-' + roi.id + '.webp'"
+                    alt=""
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                  />
+                  <div class="roi-flip__track">{{ roi.trackKey + '.name' | t }}</div>
+                  <div class="roi-flip__price" dir="ltr">${{ roi.packagePrice | number }}</div>
+                  <p class="roi-flip__label">{{ 'courses.roi.packageCost' | t }}</p>
+                  <div class="roi-flip__hint">{{ 'courses.roi.tapToSeeProfit' | t }}</div>
                 </div>
-                <p class="roi-flip__note">{{ 'courses.roi.note' | t }}</p>
-              </div>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
-  </section>
 
-  <!-- Packages Section -->
-  <section class="packages-section">
-    <div class="container">
-      <div class="packages-section__heading">
-        <h2 class="packages-section__title">{{ 'courses.packages.title' | t }}</h2>
-        <p class="packages-section__desc">{{ 'courses.packages.description' | t }}</p>
-      </div>
-
-      <div class="packages-grid">
-        @for (pkg of packages; track pkg.id) {
-          <article class="package-card" [class.package-card--featured]="pkg.featured">
-            @if (pkg.featured) {
-              <div class="package-card__badge">{{ 'courses.packages.bestValue' | t }}</div>
-            }
-
-            <div class="package-card__header">
-              <h3 class="package-card__track">{{ pkg.trackKey + '.name' | t }}</h3>
-              <div class="package-card__meta">
-                <span class="package-card__courses-count">
-                  {{ pkg.courses.length }} {{ 'courses.packages.coursesLabel' | t }}
-                </span>
-                <span class="package-card__seats">
-                  {{ seatsFor(pkg) | number }} {{ 'courses.packages.seatsLabel' | t }}
-                </span>
-              </div>
-              <div class="package-card__price">
-                <span class="package-card__price-value">${{ pkg.price }}</span>
-                <span class="package-card__price-note">{{ 'courses.packages.perOrg' | t }}</span>
-              </div>
-              @if (pkg.featured) {
-                <p class="package-card__value-note">{{ 'courses.packages.bundle.valueNote' | t }}</p>
-              }
-            </div>
-
-            <ul class="package-card__courses">
-              @for (course of pkg.courses; track course.url) {
-                <li class="package-card__course">
-                  <span class="package-card__course-icon">▶</span>
-                  <div class="package-card__course-body">
-                    <a class="package-card__course-link" [href]="course.url" target="_blank" rel="noopener noreferrer">
-                      {{ course.title }}
-                    </a>
-                    <span class="package-card__course-hours">{{ course.hours }}h</span>
+                <div class="roi-flip__face roi-flip__back">
+                  <div class="roi-flip__track">{{ roi.trackKey + '.name' | t }}</div>
+                  <div class="roi-flip__calc">
+                    <div class="roi-flip__row">
+                      <span>{{ 'courses.roi.cost' | t }}</span>
+                      <span dir="ltr">${{ roi.packagePrice | number }}</span>
+                    </div>
+                    <div class="roi-flip__row">
+                      <span>{{ 'courses.roi.seats' | t }}</span>
+                      <span>{{ roi.seats }}</span>
+                    </div>
+                    <div class="roi-flip__row">
+                      <span>{{ 'courses.roi.sellPrice' | t }}</span>
+                      <span>${{ roi.sellPerSeat }} / {{ 'courses.roi.seat' | t }}</span>
+                    </div>
+                    <div class="roi-flip__profit">
+                      <span>{{ 'courses.roi.netProfit' | t }}</span>
+                      <strong dir="ltr">${{ roi.profit | number }}</strong>
+                    </div>
                   </div>
-                </li>
-              }
-            </ul>
+                  <p class="roi-flip__label">{{ 'courses.roi.note' | t }}</p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
 
-            <div class="package-card__footer">
-              <a class="package-card__cta" [href]="calendlyUrl" target="_blank" rel="noopener noreferrer">
+  <div appRevealOnScroll>
+    <section class="section page-section">
+      <div class="container">
+        <app-section-heading
+          title="courses.packages.title"
+          description="courses.packages.description"
+          align="center"
+        />
+
+        <div class="packages-grid">
+          @for (pkg of packages; track pkg.id) {
+            <article
+              class="package-card tilt-card"
+              [class.package-card--featured]="pkg.featured"
+              appTiltCard
+              [tiltStrength]="pkg.featured ? 2 : 4"
+            >
+              <header class="package-card__header">
+                <div class="package-card__intro">
+                  @if (pkg.featured) {
+                    <span class="package-card__badge">{{ 'courses.packages.bestValue' | t }}</span>
+                  }
+                  <h3 class="package-card__track">{{ pkg.trackKey + '.name' | t }}</h3>
+                  <p class="package-card__meta">
+                    {{ pkg.courses.length }} {{ 'courses.packages.coursesLabel' | t }} ·
+                    {{ seatsFor(pkg) | number }} {{ 'courses.packages.seatsLabel' | t }}
+                  </p>
+                  <p class="package-card__price">
+                    <span class="package-card__price-value" dir="ltr">${{ pkg.price | number }}</span>
+                    {{ 'courses.packages.perOrg' | t }}
+                  </p>
+                  @if (pkg.featured) {
+                    <p class="package-card__value-note">{{ 'courses.packages.bundle.valueNote' | t }}</p>
+                  }
+                </div>
+                <img
+                  class="package-card__visual"
+                  [src]="'assets/images/objects/track-' + pkg.id + '.webp'"
+                  alt=""
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+              </header>
+
+              <ul class="package-card__courses">
+                @for (course of pkg.courses; track course.url) {
+                  <li class="package-card__course">
+                    <a [href]="course.url" target="_blank" rel="noopener noreferrer" dir="auto">{{ course.title }}</a>
+                    <span class="package-card__course-hours">{{ course.hours }} {{ 'individual.hours' | t }}</span>
+                  </li>
+                }
+              </ul>
+
+              <a class="button button--primary package-card__cta" [href]="calendlyUrl" target="_blank" rel="noopener noreferrer">
                 {{ 'courses.packages.cta' | t }}
               </a>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div appRevealOnScroll>
+    <section class="section page-section">
+      <div class="container">
+        <app-section-heading title="courses.why.title" align="center" />
+
+        <div class="why-grid">
+          @for (reason of reasons; track reason.key) {
+            <article class="why-card tilt-card" appTiltCard>
+              <img
+                class="why-card__visual"
+                [src]="'assets/images/objects/' + reason.object + '.webp'"
+                alt=""
+                width="640"
+                height="480"
+                loading="lazy"
+              />
+              <h3 class="why-card__title">{{ reason.key + '.title' | t }}</h3>
+              <p class="why-card__desc">{{ reason.key + '.desc' | t }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div appRevealOnScroll>
+    <section class="section page-section">
+      <div class="container">
+        <div class="final-cta tilt-card" appTiltCard [tiltStrength]="2">
+          <div>
+            <h2 class="final-cta__title">{{ 'courses.finalCta.title' | t }}</h2>
+            <p class="final-cta__desc">{{ 'courses.finalCta.desc' | t }}</p>
+            <div class="final-cta__actions">
+              <a class="button button--primary" [href]="calendlyUrl" target="_blank" rel="noopener noreferrer">
+                {{ 'courses.cta.schedule' | t }}
+              </a>
+              <button class="button" type="button" (click)="goToContact()">
+                {{ 'courses.cta.email' | t }}
+              </button>
             </div>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Why Section -->
-  <section class="why-section">
-    <div class="container">
-      <h2 class="why-section__title">{{ 'courses.why.title' | t }}</h2>
-      <div class="why-grid">
-        <div class="why-card">
-          <div class="why-card__icon why-card__icon--cert" aria-hidden="true">✦</div>
-          <h3 class="why-card__title">{{ 'courses.why.certificate.title' | t }}</h3>
-          <p class="why-card__desc">{{ 'courses.why.certificate.desc' | t }}</p>
-        </div>
-        <div class="why-card">
-          <div class="why-card__icon why-card__icon--track" aria-hidden="true">◈</div>
-          <h3 class="why-card__title">{{ 'courses.why.tracking.title' | t }}</h3>
-          <p class="why-card__desc">{{ 'courses.why.tracking.desc' | t }}</p>
-        </div>
-        <div class="why-card">
-          <div class="why-card__icon why-card__icon--setup" aria-hidden="true">◎</div>
-          <h3 class="why-card__title">{{ 'courses.why.noSetup.title' | t }}</h3>
-          <p class="why-card__desc">{{ 'courses.why.noSetup.desc' | t }}</p>
-        </div>
-        <div class="why-card">
-          <div class="why-card__icon why-card__icon--arabic" aria-hidden="true">ع</div>
-          <h3 class="why-card__title">{{ 'courses.why.arabic.title' | t }}</h3>
-          <p class="why-card__desc">{{ 'courses.why.arabic.desc' | t }}</p>
+            <p class="final-cta__validity">{{ 'courses.finalCta.validity' | t }}</p>
+          </div>
+          <img
+            class="final-cta__visual"
+            src="assets/images/objects/booking.webp"
+            alt=""
+            width="640"
+            height="480"
+            loading="lazy"
+          />
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section class="final-cta">
-    <div class="container final-cta__inner">
-      <h2 class="final-cta__title">{{ 'courses.finalCta.title' | t }}</h2>
-      <p class="final-cta__desc">{{ 'courses.finalCta.desc' | t }}</p>
-      <div class="final-cta__actions">
-        <a class="final-cta__btn final-cta__btn--primary" [href]="calendlyUrl" target="_blank" rel="noopener noreferrer">
-          {{ 'courses.cta.schedule' | t }}
-        </a>
-        <button class="final-cta__btn final-cta__btn--secondary" (click)="goToContact()">
-          {{ 'courses.cta.email' | t }}
-        </button>
-      </div>
-      <p class="final-cta__validity">{{ 'courses.finalCta.validity' | t }}</p>
-    </div>
-  </section>
-
+    </section>
+  </div>
 </div>

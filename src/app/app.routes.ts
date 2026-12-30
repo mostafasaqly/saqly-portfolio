@@ -5,7 +5,7 @@ export const routes: Routes = [
   {
     path: '',
     component: HomePageComponent,
-    title: 'Mostafa Saqly | Senior Angular Engineer',
+    title: 'Mostafa Saqly | Software Engineer',
   },
   {
     path: 'courses',
